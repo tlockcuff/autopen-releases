@@ -2,6 +2,18 @@
 
 What changed in each version of Autopen.
 
+## 0.2.43 (2026-11-30)
+
+#### Archive boards, delete for everyone with a "moved to", copy link to page
+
+- Archive a shared board for everyone; archived boards fold into an Archived row in their folder
+- Admins can delete a shared board for everyone, not only the person who shared it
+- Point people to the board a deleted one moved to: old links, tabs and search lead there
+- Ask the owner to delete a board; the request shows as a banner on their Home
+- Remove from my list hides a shared board on this computer, and deleting one no longer leaves its card behind
+- Copy link to page in the page menu opens the board on that page
+- Image libraries connect through the system network, and say to turn on Cloudflare WARP when it blocks them
+
 ## 0.2.41 (2026-11-04)
 
 #### Warn about an @input outside the script header
