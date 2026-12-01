@@ -2,6 +2,16 @@
 
 What changed in each version of Autopen.
 
+## 0.2.44 (2026-12-01)
+
+#### Conversation names, steady music under voice, synced skills, text editing fixes
+
+- Name a conversation from the switcher's pencil or by double-clicking the header; the agent keeps its name
+- Music stays at one steady level under voiceover unless Lower music while speaking is on
+- Skills synced from your Claude account show in the / menu and the skills library
+- Dragging to highlight text picks the lines you cross, in text with words of different sizes too
+- Pasting an address over linked words drops the old link; addresses with brackets open whole
+
 ## 0.2.43 (2026-11-30)
 
 #### Archive boards, delete for everyone with a "moved to", copy link to page
