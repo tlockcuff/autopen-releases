@@ -2,6 +2,16 @@
 
 What changed in each version of Autopen.
 
+## 0.2.45 (2026-12-01)
+
+#### Drop the iOS app and phone pairing, agents in Autopen orange, gear menu
+
+- The iOS app, phone pairing and phone run requests are gone, along with the Devices dialog, menu item, Settings section and Home button
+- Share popover no longer offers "On your phone"; its footer shows only with shared links
+- Agents use Autopen orange instead of Claude's color; an unnamed agent reads "Agent"
+- The top bar gear menu holds Settings, Usage, What's new, update check and Help
+- Tabs that do not fit move into a menu, and the open tab always stays visible
+
 ## 0.2.44 (2026-12-01)
 
 #### Conversation names, steady music under voice, synced skills, text editing fixes
