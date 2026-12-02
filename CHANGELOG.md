@@ -2,6 +2,40 @@
 
 What changed in each version of Autopen.
 
+## 0.2.46 (2026-12-02)
+
+#### hiddenSettings slot leaves Settings pages out of a build
+
+- A build lists the Settings pages it decides itself; they leave the Settings nav and Help search
+- A link or search that names a hidden page opens Settings at Profile
+- SettingsState carries hidden, so windows learn it with the settings
+
+#### signInRequired slot for a build that works only signed in to its directory
+
+- Onboarding starts with directory sign-in, required like the Claude step; the profile name comes from the account when it is a name
+- A signed-out window shows the same sign-in in place of Home and every tab; links and tabs wait for it
+- Home has no This computer: no sidebar row, no space in the new board, duplicate and move pickers
+- New, duplicated, imported and agent-made boards go on the directory, Drafts when it has one
+- DirectoryState carries required, so windows learn it with the directory
+
+#### Extension slots for a build's relay, relay sign-in, deep links and update feed
+
+- DesktopExtensions moves to extension-slots.ts, so a fork with its own type in extensions.ts keeps compiling
+- relayUrl: the build's default relay in place of the built-in one
+- relayProtocols: passed to every board, share copy and relay size request
+- handleLink: sees every deep link first, the launch link included
+- updates: a feed known at run time, with headers asked before each check
+
+#### Relay subprotocols for a relay that checks who connects
+
+- joinBoard and connectRelay take relayProtocols, asked before every connect and reconnect so a short-lived token stays fresh
+- relaySize takes the same provider
+- With no provider the socket opens exactly as before
+
+#### New Features
+
+- AUTOPEN_CHANGELOG_URL names the changelog behind What's new
+
 ## 0.2.45 (2026-12-01)
 
 #### Drop the iOS app and phone pairing, agents in Autopen orange, gear menu
