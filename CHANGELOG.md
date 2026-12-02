@@ -2,6 +2,12 @@
 
 What changed in each version of Autopen.
 
+## 0.2.47 (2026-12-02)
+
+#### New Features
+
+- Feedback slot, so a build with its own feedback board gets Help > Send Feedback
+
 ## 0.2.46 (2026-12-02)
 
 #### hiddenSettings slot leaves Settings pages out of a build
