@@ -2,6 +2,12 @@
 
 What changed in each version of Autopen.
 
+## 0.2.51 (2026-12-03)
+
+#### Fixes
+
+- Zooming a big frame no longer flashes blank
+
 ## 0.2.50 (2026-12-03)
 
 #### Shorter notes for big releases
