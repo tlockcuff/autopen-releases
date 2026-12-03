@@ -2,6 +2,22 @@
 
 What changed in each version of Autopen.
 
+## 0.2.50 (2026-12-03)
+
+#### Shorter notes for big releases
+
+- Newest three features with details become highlights
+- Other sections list a few headlines, then count the rest
+
+#### Improvements
+
+- Big boards open without a freeze and edit faster
+- Faster opens, cheaper edits, smooth with many agents
+
+#### Fixes
+
+- Link the Store Claude app's moved config on Windows
+
 ## 0.2.49 (2026-12-03)
 
 #### Big boards stay smooth on slow machines
