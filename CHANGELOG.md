@@ -2,6 +2,16 @@
 
 What changed in each version of Autopen.
 
+## 0.2.49 (2026-12-03)
+
+#### Big boards stay smooth on slow machines
+
+- An animated layer under a translucent frame no longer redraws the whole section every frame
+- Changing a frame's opacity, fill, stroke or position no longer re-records everything inside it
+- Zoomed out, paused videos are drawn into the cached tiles instead of every frame
+- Heavy areas render a strip at a time while zooming, so pinch zoom no longer freezes
+- Edits skip unchanged parts of the board when looking for animated layers
+
 ## 0.2.48 (2026-12-03)
 
 #### One shared world per film, warm next shots, auto HDR clamp
