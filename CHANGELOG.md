@@ -2,6 +2,189 @@
 
 What changed in each version of Autopen.
 
+## 0.2.48 (2026-12-03)
+
+#### One shared world per film, warm next shots, auto HDR clamp
+
+- @world header: every fill of a source is one worker scene; inputs written in per draw, seed from source alone
+- Playing films make and render their next shot 2 s ahead, so cuts never stall
+- Worker compiles every material at create, hidden ones too
+- EffectComposer clamps colour after each RenderPass so a sun disk can't bloom the frame white
+- A scene's first 8 atlas frames skip the resolution budget: First Light plays all frames at full res, first play too
+- Exports share the world too; coastal dawn recipe, film guide and docs updated; verify checks added
+
+#### 3D film guide for agents
+
+- guides/three-films.md: storyboard, one world source, look dev, build, check, export, share
+- Routed from SKILL.md, the three-scenes index, the runner three skill and the skills panel
+
+#### Coastal dawn film recipe and 3D perf tools
+
+- A lifelike six-shot film on one composition: sea, sky, cliffs, dawn
+- Cinematic decks guide: a piece to watch is a film, not slides
+- three-stills, perf-three-live and perf-three-board scripts
+
+#### Shader transitions between slides
+
+- slideTransition on a slide frame: fade, portal, wash, wipe, tear, zoom
+- The viewer blends the slide going into the one coming on the GPU
+- Going back plays the slide left's transition; reduced motion fades
+- Slides and cinematic decks guides say when to use which
+
+#### Scenes build in steps, a step per click when presenting
+
+- @steps n in a scene header; frame gets a cue: step, from, steps, since
+- Presenting moves a slide's scenes through their steps before the next slide, and back
+- Elsewhere a scene rests on its last step, or the fill's step
+- HTML export steps on click, Shift-click back
+
+#### Three fills in HTML, React and SVG exports
+
+- A three fill becomes a canvas data-three layer behind the content, split
+- One module runner per page imports the pinned three@0.187.0 (jsdelivr
+- React export writes ThreeCanvas plus the runner and warns about the npm dep
+- SVG export skips the fill with a warning, like shaders
+
+#### Three fills lint, report scene errors, and are named in execute's description
+
+- insert/update lint: inline-url, header parse errors, undeclared inputs,
+- NodeProblems and execute warnings carry three error: ... like shader errors;
+- Execute's tool description points agents at three.md
+- Skills three.md: stills outside a composition show @poster, not always 0
+
+#### A hidden window renders three fills for exports and screenshots
+
+- ThreeFrames hosts the sandbox iframe and worker off screen, reads pixels back
+- Preload three.cjs keeps scenes alive between calls and caches still frames
+- The shell page three-frames.html is served from the app origin, so the
+- Main and the agent process renderers get a ThreeSource; the agent process
+- A scene that hangs the window is remembered as failed and never rerun
+
+#### Three fills draw in Node renders through a ThreeSource
+
+- Worker answers a pixels request: exact frames at w x h, read back top-down
+- mediaDrawn asks for scene frames keyed by fill, size and time, like clip frames
+- The paint's three case draws the cached frame when there is no live hook
+- Stills outside a composition render at the header's @poster seconds
+- Failed scenes report three error problems once and are not asked again
+- threeProblems and validateThree on the renderer, for agent warnings
+
+#### 3D scene fills in the properties panel
+
+- "3D scene" in the fill type picker, starting from a slow studio knot over a transparent background
+- Each @input of a scene as a control, written to the fill's inputs as overrides only
+- The scene source edits in the picker, and the scene's current error shows under it
+- One shared control per @input declaration, so script nodes and scene fills render theirs the same way
+
+#### Three fills on the desktop canvas, Present and the web viewer
+
+- One scene host per window, shared by the board canvas and Present
+- The sandbox page and worker bundle ship with both apps, dev and built
+- The sandbox page is served sandboxed by header everywhere; subframes can't navigate off the app or take permissions
+- Fill pickers name the 3D scene type; its panel section comes later
+
+#### Three fills draw live on the canvas
+
+- Nodes with three fills lift out of pictures and draw every frame, like animated shaders
+- The canvas keeps animating only while a visible scene animates or a frame is pending
+- A landed frame or finished still asks for a redraw, so an idle board wakes for it
+
+#### Sandboxed scene worker and canvas host
+
+- New @autopen/three: three.js 0.187 and the addons bundled into one blob worker
+- Scenes run in an opaque-origin iframe with its own no-network CSP
+- One worker and WebGL context per window; animated scenes share one atlas a frame
+- Stills render once per source, inputs and size; unseen scenes dispose after 5s
+- Resolution steps down when the worker runs past a frame; 2s watchdog restarts it
+- A vite plugin serves the sandbox page and worker bundle in dev and builds
+
+#### Draw three fills from a live host
+
+- Paint draws a scene's rectangle of the host image filling the box, with opacity and blend
+- Scene.three hook carries each draw's size and time to the host
+- RendererConfig.three declares the Node-side seam exports fill in later
+
+#### Three fill type, scene source url and @three header
+
+- Boards can store a three fill: a live three.js scene painting a shape, with inputs
+- One @input parser now serves script nodes and three scenes
+- Scene headers take @poster for the still time outside compositions
+- Agents get ThreeUrl(source) beside ShaderUrl
+
+#### Board scenes rest on their poster until played
+
+- A play button on each scene on the board runs it live and pauses it where it got to
+- A scene asked for at the same moment twice renders once and leaves the atlas
+- A board of resting scenes, or a paused composition, sends the worker nothing a frame
+- Presenting, the web viewer and HTML export still run scenes live
+
+#### Keep a scene fill's source and key off every panel render
+
+- The scene url is decoded and its header parsed once per source, not once per render
+
+#### Sharp scenes and smooth composition playback
+
+- A scene holding still renders at its exact pixel size, not 32 px steps
+- A playing composition steps its scenes at its fps, as its export does
+- The resolution budget judges against the frame interval a scene needs
+- Composers render multisampled half float; resize runs once at creation
+- Exports render 3D up to 4K; Sky, Water and Lensflare addons
+
+#### Stepped recipes read clearly at every step
+
+- Lantern: the camera backs away slower than the light, so each step widens visibly
+- Scale reveal: the first value fills the frame, centred, with readable labels below the headline
+- Kinetic type: long lines shrink to fit the frame
+
+#### Agent screenshots show a stepped scene's chosen step
+
+- The agent process passed only url and inputs to main, so the fill's step was dropped
+- Verify-three-export checks screenshots of the default, first and second step
+
+#### Big scenes render at up to 4K and never fall off the shared image
+
+- A scene's on-canvas size cap rises from 2048 to 3840 pixels
+- When the on-screen scenes don't fit the 4096px atlas together, they all shrink until they do
+
+#### A scene keeps the shadow maps and tone mapping it chose
+
+- The worker reset every renderer setting before each frame, so a scene's own shadow maps and tone mapping never applied
+- Each scene now keeps its own settings, and others still start from the defaults
+- The verify run checks a shadow lands only with shadow maps on
+
+#### Scenes stay sharp and stop piling up GPU work
+
+- One slow frame no longer cuts every scene's resolution; a moving average decides, and a scene's first frame or a resize is left out
+- A GPU still busy with the last frame counts as slow, so heavy scenes step resolution down instead of lagging the whole app
+- Resolution climbs back to full once frames are quick again, and a level that just failed waits longer before it is tried again
+- Perf traces include the scene host's numbers
+
+#### Screenshots of many scenes draw every one
+
+- The export window no longer disposes a scene a call is still rendering, so a screenshot of more than 8 scenes draws them all
+- The export verify run checks 11 scenes in one screenshot
+
+#### Board thumbnails show three scenes
+
+- Snapshots render on a GPU surface beside the canvas, where scene textures can be drawn
+- The verify run checks a thumbnail has the scene in it
+
+#### Scene color inputs bind to variables again
+
+- Variables resolve before a scene reads its inputs, on the canvas and in every render
+- A test pins it
+
+#### A scene color input takes no variable
+
+- Nothing resolves a $name in a three fill's inputs yet, so a bound color fell back to the declared default without saying so
+- The script node's inputs keep their variables, which its own resolver handles
+
+#### The sandbox page refuses to run outside its frame
+
+- Bootstrap runs only opaque-origin, framed, with code posted by its parent
+- SANDBOX_CSP header (sandbox allow-scripts, frame-ancestors 'self') for every server path
+- Dev middleware sends it; desktop and web serving follow in the wiring
+
 ## 0.2.47 (2026-12-02)
 
 #### New Features
